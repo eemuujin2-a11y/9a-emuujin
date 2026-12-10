@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Study Planner</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1edff;
+  text-align: center;
+  padding: 30px;
+}
+.container {
+  background: white;
+  max-width: 500px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 15px;
+}
+input, button {
+  padding: 12px;
+  margin: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+button {
+  background: #7955d9;
+  color: white;
+  cursor: pointer;
+}
+li {
+  text-align: left;
+  padding: 10px;
+  margin: 8px;
+  background: #eee9ff;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>📚 My Study Planner</h1>
+<p>Organize your school life!</p>
+
+<input id="task" placeholder="Enter homework...">
+<input id="date" type="date">
+<button onclick="addTask()">Add Task</button>
+
+<h2>My Tasks</h2>
+<ul id="list"></ul>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function displayTasks() {
+  document.getElementById("list").innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    let li = document.createElement("li");
+    li.textContent = task.name + " - " + task.date + " ";
+
+    let btn = document.createElement("button");
+    btn.textContent = "Done";
+    btn.onclick = () => {
+      tasks.splice(index, 1);
+      saveTasks();
+    };
+
+    li.appendChild(btn);
+    document.getElementById("list").appendChild(li);
+  });
+}
+
+function addTask() {
+  let name = document.getElementById("task").value;
+  let date = document.getElementById("date").value;
+
+  if (!name || !date) {
+    alert("Please enter a task and deadline!");
+    return;
+  }
+
+  tasks.push({name, date});
+  saveTasks();
+
+  document.getElementById("task").value = "";
+  document.getElementById("date").value = "";
+}
+
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  displayTasks();
+}
+
+displayTasks();
+</script>
+
+</body>
+</html>
